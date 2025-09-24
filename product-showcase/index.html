@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Optional Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="brand">E‑Commerce Product Showcase</h1>
+            <p class="tagline">Discover our curated products with quick filters and details.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="controls" aria-label="Filters">
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="searchInput">Search</label>
+                    <input id="searchInput" type="search" placeholder="Search products..." autocomplete="off" />
+                </div>
+                <div class="filter-group">
+                    <label for="categorySelect">Category</label>
+                    <select id="categorySelect">
+                        <option value="all">All</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="priceSelect">Price</label>
+                    <select id="priceSelect">
+                        <option value="all">All</option>
+                        <option value="0-25">Under $25</option>
+                        <option value="25-50">$25 - $50</option>
+                        <option value="50-100">$50 - $100</option>
+                        <option value="100-9999">$100+</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="sortSelect">Sort</label>
+                    <select id="sortSelect">
+                        <option value="featured">Featured</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="name-asc">Name: A → Z</option>
+                        <option value="name-desc">Name: Z → A</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery" id="gallery" aria-live="polite">
+            <!-- Cards rendered by JS -->
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal" id="productModal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-content" role="document">
+            <button class="modal-close" aria-label="Close" data-close>&times;</button>
+            <div class="modal-body">
+                <div class="modal-media">
+                    <!-- Optional Swiper carousel -->
+                    <div class="swiper" id="modalSwiper">
+                        <div class="swiper-wrapper" id="modalSlides">
+                            <!-- Slides injected by JS -->
+                        </div>
+                        <div class="swiper-pagination"></div>
+                        <div class="swiper-button-prev"></div>
+                        <div class="swiper-button-next"></div>
+                    </div>
+                </div>
+                <div class="modal-details">
+                    <h2 id="modalTitle"></h2>
+                    <p class="price" id="modalPrice"></p>
+                    <p class="desc" id="modalDesc"></p>
+                    <button class="primary" id="ctaBtn">Contact / Buy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Optional Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+
